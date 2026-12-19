@@ -27,9 +27,10 @@ export const stats = [
 
 export const skills = [
   { group: 'Core', items: ['C#', 'Unity Engine', 'Object-Oriented Programming', 'Design Patterns'] },
-  { group: 'Unity', items: ['2D & 3D Gameplay', 'Physics', 'Animation Systems', 'AI Scripting', 'UI Toolkit / uGUI'] },
+  { group: 'Game AI', items: ['Enemy AI Architecture', 'NavMesh / NavMeshAgent', 'Vision · Hearing · Smell Sensing', 'Patrol, Chase & Search'] },
+  { group: 'Unity', items: ['2D & 3D Gameplay', 'Physics & Raycasting', 'Animator, Blend Trees, Avatar Masks', 'New Input System', 'Spatial Audio', 'Gizmo Debug Tools'] },
   { group: 'XR & Platforms', items: ['VR Development', 'Android Builds', 'Mobile Touch Controls'] },
-  { group: 'Workflow', items: ['Debugging & Profiling', 'Optimization', 'Git & GitHub', 'Gameplay Mechanics', 'Level Design'] },
+  { group: 'Workflow', items: ['Debugging & Profiling', 'Optimization', 'Git & Git LFS', 'Android Profiling','Gameplay Mechanics', 'Level Design'] },
 ]
 
 export const experience = [
@@ -58,18 +59,36 @@ export const experience = [
   },
 ]
 
+// Featured: current game in development
+export const featured = {
+  title: 'The Visitor',
+  status: 'In development',
+  genre: 'First-person survival horror · Stealth · Puzzle',
+  platform: 'Android · Unity 6',
+  role: 'Unity Gameplay Programmer & AI Developer',
+  desc: 'You explore an isolated house and garden, solve linked puzzles and try to escape, while the Pig Killer patrols, listens for noise and hunts you room by room. A garden Pig can smell you even when you crouch, and its alarm brings the Killer straight to you.',
+  metrics: [
+    { value: '60 FPS', label: 'Avg on Android (10-min test)' },
+    { value: '57.7', label: '1% low FPS' },
+    { value: '1.34s → ms', label: 'Meat-to-AI response' },
+    { value: '2', label: 'AIs that talk to each other' },
+  ],
+  highlights: [
+    { title: 'Pig Killer enemy AI', text: 'A modular C# AI that patrols a waypoint graph, sees with FOV checks and raycast occlusion, hears your footsteps, chases you, remembers where it last saw you, searches the area and checks rooms through alternate entrances.' },
+    { title: 'Garden Pig animal AI', text: 'A quadruped AI that finds you by sight and by scent. It sniffs, chases and barks, and a boundary check keeps it inside the garden. Crouching hides your footsteps from the Killer but not your scent from the Pig.' },
+    { title: 'AI-to-AI alerts', text: 'If the Pig keeps seeing you for about 5 seconds, it sends your location to the Pig Killer. The alert has a cooldown, skips duplicates, expires if unused and waits behind higher-priority events.' },
+    { title: 'Meat distraction', text: 'Pick up Meat and throw it with physics, with a SphereCast check for obstructions. The Pig drops the chase, eats for about 10 seconds, then goes back to chasing or patrolling.' },
+    { title: 'Mobile player & stealth', text: 'A CharacterController with a virtual joystick, smoothed touch camera, crouching and the New Input System. Moving while standing makes noise the enemy can hear.' },
+    { title: 'Animation, audio & tools', text: 'Blend trees, avatar masks so the Pig can bark while running, and 3D spatial audio with variation. Custom Gizmos show what the AI sees, hears and smells.' },
+  ],
+  tech: ['Unity 6', 'C#', 'NavMesh', 'Game AI', 'Animator', 'New Input System', 'Spatial Audio', 'Android', 'Git LFS'],
+  accent: '#ef4444',
+}
+
 export const projects = [
   {
-    title: 'Exterminator',
-    status: 'In development',
-    platform: 'Android',
-    desc: 'An action-packed Android game with intense combat, multiple weapons and strategic gameplay.',
-    features: ['Mobile touch controls', 'Strategic combat system', 'Multiple weapon types', 'Progressive difficulty', 'Offline play'],
-    tech: ['Unity', 'C#', 'Android', 'Mobile UI'],
-    accent: '#ff4d6d',
-  },
-  {
     title: 'Zig Zag Runner',
+    image: 'projects/zigzag-runner.png',
     platform: '3D · PC',
     desc: 'A 3D endless runner: collect diamonds and stay on a procedurally generated zig-zag road.',
     features: ['Procedural road generation', 'Diamond collection', 'High score system', 'Precise movement controls'],
@@ -79,6 +98,7 @@ export const projects = [
   },
   {
     title: 'Pixel Game',
+    image: 'projects/pixel-game.png',
     platform: '2D · PC',
     desc: 'A pixel-art 2D platformer adventure with retro visuals, collectibles and multiple levels.',
     features: ['2D platformer mechanics', 'Collectible system', 'Multiple levels', 'Smooth character controls'],
@@ -88,6 +108,7 @@ export const projects = [
   },
   {
     title: 'Pong',
+    image: 'projects/pong.png',
     platform: '2D · PC',
     desc: 'A classic Pong remake with tight paddle physics and an AI opponent.',
     features: ['Two-player mode', 'AI opponent', 'Ball & paddle physics'],

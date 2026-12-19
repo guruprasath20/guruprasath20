@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, about, stats, skills, experience, projects, education, achievements } from './data'
+import { profile, about, stats, skills, experience, featured, projects, education, achievements } from './data'
 
 const NAV = ['about', 'experience', 'projects', 'skills', 'contact']
 
@@ -173,11 +173,36 @@ export default function App() {
         </Section>
 
         <Section id="projects" kicker="03 // projects" title="Games I've built">
+          <article className="featured reveal" style={{ '--accent': featured.accent }}>
+            <div className="featured-head">
+              <div>
+                <span className="badge-inline"><i className="live red" /> {featured.status} · Current project</span>
+                <h3>{featured.title}</h3>
+                <p className="mono dim">{featured.genre} — {featured.platform}</p>
+                <p className="featured-role">My role: <b>{featured.role}</b></p>
+              </div>
+              <div className="metrics">
+                {featured.metrics.map((m) => (
+                  <div key={m.label}><b>{m.value}</b><span>{m.label}</span></div>
+                ))}
+              </div>
+            </div>
+            <p className="featured-desc">{featured.desc}</p>
+            <div className="highlights">
+              {featured.highlights.map((h) => (
+                <div key={h.title} className="hl"><h4>{h.title}</h4><p>{h.text}</p></div>
+              ))}
+            </div>
+            <div className="tags">{featured.tech.map((t) => <span key={t}>{t}</span>)}</div>
+          </article>
+
           <div className="projects">
             {projects.map((p) => (
               <article key={p.title} className="project reveal" style={{ '--accent': p.accent }}>
                 <div className="project-art">
-                  <span className="project-initial">{p.title[0]}</span>
+                  {p.image
+                    ? <img src={import.meta.env.BASE_URL + p.image} alt={`${p.title} screenshot`} loading="lazy" />
+                    : <span className="project-initial">{p.title[0]}</span>}
                   {p.status && <span className="badge">{p.status}</span>}
                 </div>
                 <div className="project-body">
